@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wahyu Firdiansah - UI/UX Designer & Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-wrapper">
+      <a href="#home" class="brand">
+        <span class="brand-logo">WF</span>
+        <div class="brand-text">
+          <strong>Wahyu Firdiansah</strong>
+          <span>UI/UX &amp; Web Developer</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#moments">Moments</a>
+        <a href="#memories">Memories</a>
+        <a href="#quotes">Quotes</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#quotes" class="btn btn-primary">Download CV <i class="fa-solid fa-download"></i></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="subtitle">HELLO, I'M</span>
+        <h1>Wahyu <span>Setakmakacewa</span></h1>
+        <h2>UI/UX Designer &amp; Web Developer</h2>
+        <p>
+          Mahasiswa Informatika yang berfokus pada desain UI/UX, membangun aplikasi mobile Android (Flutter) dan sistem web (Laravel &amp; MySQL) yang fungsional, responsif, dan berdampak nyata.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#moments" class="btn btn-primary">View My Moments <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#quotes" class="btn btn-outline">Hire Me <i class="fa-regular fa-envelope"></i></a>
+        </div>
+
+        <div class="social-links">
+          <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Dribbble"><i class="fa-brands fa-dribbble"></i></a>
+        </div>
+      </div>
+
+      <div class="hero-image-area">
+        <div class="red-backdrop"></div>
+        <img src="assets/u.png" alt="Wahyu Firdiansah" class="hero-img" />
+
+        <div class="handwriting-note hero-note">
+          Building Better<br />Digital Solutions
+        </div>
+
+        <a href="#musicSection" class="scroll-down">
+          <span>Scroll<br />Down</span>
+          <i class="fa-solid fa-arrow-down"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARC WHEEL ALBUM CAROUSEL DI BAWAH HOME -->
+  <section class="home-music-section" id="musicSection">
+    <div class="container">
+      <div class="music-sec-header">
+        <span class="section-tag">FAVORITE SOUNDTRACK</span>
+        <h3>Vibe &amp; Playlist Pilihan</h3>
+        <p>Putar roda album dengan scroll mouse / panah, lalu klik tombol play di tengah cover untuk mendengarkan lagu.</p>
+      </div>
+
+      <div class="arc-wheel-stage" id="arcWheelStage">
+        <div class="arc-outer-ring"></div>
+        <div class="arc-red-band"></div>
+
+        <!-- Kartu Kiri -->
+        <div class="arc-card arc-left" onclick="rotateWheel(-1)">
+          <img id="arcImgLeft" src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=500&q=80" alt="Lagu Sebelumnya" />
+        </div>
+
+        <!-- Kartu Tengah (Utama) -->
+        <div class="arc-card arc-center" id="arcCenterCard">
+          <img id="arcImgCenter" src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=500&q=80" alt="Lagu Utama" />
+          <button type="button" class="arc-play-btn" id="arcMainPlayBtn" aria-label="Play/Pause">
+            <i class="fa-solid fa-play"></i>
+          </button>
+        </div>
+
+        <!-- Kartu Kanan -->
+        <div class="arc-card arc-right" onclick="rotateWheel(1)">
+          <img id="arcImgRight" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=500&q=80" alt="Lagu Berikutnya" />
+        </div>
+
+        <!-- Tombol Panah Kiri & Kanan -->
+        <button type="button" class="arc-arrow arc-prev" onclick="rotateWheel(-1)" aria-label="Sebelumnya">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button type="button" class="arc-arrow arc-next" onclick="rotateWheel(1)" aria-label="Berikutnya">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <!-- Cincin Teks Melengkung + Jarum Penunjuk Bawah -->
+        <div class="arc-bottom-dial">
+          <svg viewBox="0 0 360 150" class="curved-text-svg">
+            <defs>
+              <path id="dialCurve" d="M 30,145 A 155,155 0 0,1 330,145" />
+            </defs>
+            <text fill="#ffffff" font-size="11" font-weight="700" letter-spacing="3.5">
+              <textPath href="#dialCurve" startOffset="50%" text-anchor="middle">
+                WAHYU FIRDIANSAH • MY PLAYLIST
+              </textPath>
+            </text>
+          </svg>
+          <div class="dial-needle"></div>
+          <div class="dial-inner-core"></div>
+        </div>
+      </div>
+
+      <!-- Judul & Artis Lagu Aktif di Bawah Roda -->
+      <div class="arc-track-caption">
+        <h4 id="arcTrackTitle">Dunia yang Nanti</h4>
+        <span id="arcTrackArtist">Raim Laode • 1 / 6</span>
+      </div>
+
+      <audio id="bgAudio" preload="auto"></audio>
+    </div>
+  </section>
+
+  <!-- MINI PLAYER MELAYANG (MUNCUL OTOMATIS SAAT LAGU DIPUTAR & DI-SCROLL) -->
+  <div class="mini-scroll-player" id="miniScrollPlayer">
+    <img id="miniCover" src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=200&q=80" alt="Cover" />
+    <div class="mini-info">
+      <span class="mini-tag">NOW PLAYING</span>
+      <strong id="miniTitle">Dunia yang Nanti</strong>
+    </div>
+    <div class="mini-btns">
+      <button type="button" onclick="prevAlbumTrack()" title="Sebelumnya"><i class="fa-solid fa-backward-step"></i></button>
+      <button type="button" id="miniPlayBtn" class="mini-play-main" onclick="toggleCurrentAlbum()" title="Play/Pause"><i class="fa-solid fa-pause"></i></button>
+      <button type="button" onclick="nextAlbumTrack()" title="Berikutnya"><i class="fa-solid fa-forward-step"></i></button>
+    </div>
+  </div>
+
+  <!-- SKILLS SECTION -->
+  <section class="skills" id="skills">
+    <div class="container skills-grid">
+      <div class="skills-intro">
+        <span class="section-tag">MY SKILLS</span>
+        <h3>Tech Stack That Brings Ideas to Life</h3>
+        <p>
+          Menggunakan teknologi modern untuk merancang antarmuka bersih serta sistem backend yang terstruktur.
+        </p>
+        <a href="#moments" class="btn btn-outline-red">Explore Moments <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="skills-cards">
+        <div class="skill-card">
+          <div class="skill-icon flutter"><i class="fa-solid fa-mobile-screen-button"></i></div>
+          <h4>Flutter &amp; Dart</h4>
+          <span>Mobile App Dev</span>
+          <div class="progress-wrapper">
+            <div class="progress-bar"><div class="progress-fill" data-width="90%"></div></div>
+            <small>90%</small>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon laravel"><i class="fa-brands fa-laravel"></i></div>
+          <h4>Laravel &amp; PHP</h4>
+          <span>Backend &amp; REST API</span>
+          <div class="progress-wrapper">
+            <div class="progress-bar"><div class="progress-fill" data-width="88%"></div></div>
+            <small>88%</small>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon mysql"><i class="fa-solid fa-database"></i></div>
+          <h4>MySQL &amp; Firebase</h4>
+          <span>Database Management</span>
+          <div class="progress-wrapper">
+            <div class="progress-bar"><div class="progress-fill" data-width="85%"></div></div>
+            <small>85%</small>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon web"><i class="fa-solid fa-code"></i></div>
+          <h4>HTML, CSS &amp; JS</h4>
+          <span>Frontend Web Dev</span>
+          <div class="progress-wrapper">
+            <div class="progress-bar"><div class="progress-fill" data-width="92%"></div></div>
+            <small>92%</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+   <!-- ABOUT SECTION -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <!-- Kolom Kiri: Foto & Aksen -->
+      <div class="about-image-area">
+        <div class="handwriting-note about-note">
+          Creative<br />Thinker
+          <svg class="note-arrow" viewBox="0 0 60 35" fill="none">
+            <path d="M5 8 C 22 25, 42 26, 54 18" stroke="#e11d2a" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M47 14 L 55 18 L 49 25" stroke="#e11d2a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <div class="about-red-shape"></div>
+
+        <div class="about-photo-frame">
+          <img src="assets/uiux.jpeg" alt="Wahyu Firdiansah" />
+        </div>
+
+        <div class="experience-badge">
+          <div class="badge-icon"><i class="fa-solid fa-briefcase"></i></div>
+          <div>
+            <strong>2+</strong>
+            <span>Years of Experience</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Identitas, Deskripsi & 3 Statistik -->
+      <div class="about-content">
+        <!-- Ornamen Titik Merah di Pojok Kanan Atas -->
+        <div class="about-dots-deco" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <span class="section-tag">ABOUT ME</span>
+        <h3>I'm Wahyu Firdiansah <span>UI/UX Designer &amp; Web Developer</span></h3>
+        <p>
+          Saya mahasiswa <strong>S1 Informatika</strong> di <strong>Universitas Bahaudin Mudhary Madura</strong> asal Desa Bangkal, Kabupaten Sumenep. Saya berfokus merancang antarmuka modern yang ramah pengguna serta membangun aplikasi mobile Android (Flutter) dan sistem web full-stack (Laravel &amp; MySQL), termasuk sistem aduan web saat magang di Dinas Kesehatan dan aplikasi Posyandu digital <strong>Balita Care Bangkal</strong>.
+        </p>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <h4>2+</h4>
+            <span>Years Experience</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <h4>15+</h4>
+            <span>Projects Completed</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <h4>10+</h4>
+            <span>Moments &amp; Works</span>
+          </div>
+        </div>
+
+        <a href="#quotes" class="btn btn-primary">Let's Work Together <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+  <!-- MOMENTS SECTION -->
+  <section class="portfolio" id="moments">
+    <div class="container">
+      <div class="portfolio-header">
+        <div>
+          <span class="section-tag">MOMENTS</span>
+          <h3>Featured Moments &amp; Works</h3>
+          <p>Beberapa dokumentasi kegiatan, proyek aplikasi, dan desain yang telah saya kerjakan.</p>
+        </div>
+        <a href="#memories" class="view-all-link">Lihat Galeri Memories <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="project-card">
+          <div class="project-thumb"><img src="assets/figma.png.jpeg" alt="UI/UX Design" /></div>
+          <div class="project-info">
+            <div>
+              <h4>UI/UX Mobile Prototype</h4>
+              <span>Figma &amp; Design System</span>
+            </div>
+            <button type="button" class="circle-btn" onclick="openProjectModal('UI/UX Mobile Prototype', 'Perancangan wireframe dan prototipe interaktif aplikasi mobile berbasis kebutuhan pengguna.')"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb"><img src="assets/magang.jpeg" alt="Magang Dinkes" /></div>
+          <div class="project-info">
+            <div>
+              <h4>Sistem Aduan Web</h4>
+              <span>Internship Project</span>
+            </div>
+            <button type="button" class="circle-btn" onclick="openProjectModal('Sistem Aduan Web', 'Pengembangan sistem layanan kritik, saran, dan pengaduan masyarakat berbasis web.')"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb"><img src="assets/buthak.jpeg" alt="Outdoor Adventure" /></div>
+          <div class="project-info">
+            <div>
+              <h4>Buthak Mountain</h4>
+              <span>Area Nature &amp; Nature</span>
+            </div>
+            <button type="button" class="circle-btn" onclick="openProjectModal('Mountain Expedition', 'Perjalanan pendakian dan eksplorasi alam bersama rekan-rekan.')"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb"><img src="assets/volyjpeg.jpeg" alt="Turnamen Voli" /></div>
+          <div class="project-info">
+            <div>
+              <h4>Sports &amp; Community</h4>
+              <span>PBV Sahabat Bangkal</span>
+            </div>
+            <button type="button" class="circle-btn" onclick="openProjectModal('Sports & Community', 'Dokumentasi pertandingan dan kegiatan olahraga bersama tim voli.')"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb"><img src="assets/hadrahjpeg.jpeg" alt="Hadrah & Culture" /></div>
+          <div class="project-info">
+            <div>
+              <h4>Hadrah &amp; Culture</h4>
+              <span>Traditional Music and Kearifan Lokal</span>
+            </div>
+            <button type="button" class="circle-btn" onclick="openProjectModal('Hadrah & Culture', 'Dokumentasi penampilan seni musik hadrah dan kegiatan kebersamaan.')"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMORIES HORIZONTAL SLIDER -->
+  <section class="memories" id="memories">
+    <div class="container">
+      <div class="memories-header">
+        <div>
+          <span class="section-tag">MEMORIES</span>
+          <h3>Captured Moments &amp; Gallery</h3>
+        </div>
+        <div class="slider-controls">
+          <button type="button" class="slider-btn" id="slideLeftBtn" aria-label="Geser Kiri"><i class="fa-solid fa-chevron-left"></i></button>
+          <button type="button" class="slider-btn" id="slideRightBtn" aria-label="Geser Kanan"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="memories-slider" id="memoriesSlider">
+        <div class="memory-slide" onclick="openLightbox('assets/foto1.jpeg')"><img src="assets/foto1.jpeg" alt="Memory 1" /></div>
+        <div class="memory-slide" onclick="openLightbox('assets/foto2.jpeg')"><img src="assets/foto2.jpeg" alt="Memory 2" /></div>
+        <div class="memory-slide" onclick="openLightbox('assets/foto3.jpeg')"><img src="assets/foto3.jpeg" alt="Memory 3" /></div>
+        <div class="memory-slide" onclick="openLightbox('assets/foto4.jpeg')"><img src="assets/foto4.jpeg" alt="Memory 4" /></div>
+        <div class="memory-slide" onclick="openLightbox('assets/foto5.jpeg')"><img src="assets/foto5.jpeg" alt="Memory 5" /></div>
+        <div class="memory-slide" onclick="openLightbox('assets/foto6.jpeg')"><img src="assets/foto6.jpeg" alt="Memory 6" /></div>
+        <div class="memory-slide" onclick="openLightbox('assets/foto7.jpeg')"><img src="assets/foto7.jpeg" alt="Memory 7" /></div>
+        <div class="memory-slide" onclick="openLightbox('assets/foto8.jpeg')"><img src="assets/foto8.jpeg" alt="Memory 8" /></div>
+        <div class="memory-slide" onclick="openLightbox('assets/foto9.jpeg')"><img src="assets/foto9.jpeg" alt="Memory 9" /></div>
+        <div class="memory-slide" onclick="openLightbox('assets/foto10.jpeg')"><img src="assets/foto10.jpeg" alt="Memory 10" /></div>
+        <div class="memory-slide" onclick="openLightbox('assets/foto11.jpeg')"><img src="assets/foto11.jpeg" alt="Memory 11" /></div>
+        <div class="memory-slide" onclick="openLightbox('assets/hadrahjpeg.jpeg')"><img src="assets/hadrahjpeg.jpeg" alt="Memory 12" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTES BANNER -->
+  <section class="cta-section" id="quotes">
+    <div class="container">
+      <div class="quote-banner">
+        <div class="quote-glow-left"></div>
+        <div class="quote-glow-right"></div>
+
+        <div class="quote-content">
+          <span class="quote-badge"><i class="fa-solid fa-quote-left"></i> DAILY REFLECTION</span>
+          <p class="quote-text" id="quoteText">
+            "Kode yang baik bukan hanya yang berjalan tanpa error, tetapi yang mampu menyelesaikan masalah nyata manusia dengan sederhana."
+          </p>
+          <div class="quote-footer">
+            <span class="quote-author" id="quoteAuthor">— Wahyu Firdiansah</span>
+            <button type="button" class="quote-next-btn" id="nextQuoteBtn">
+              <i class="fa-solid fa-shuffle"></i> Kutipan Berikutnya
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Wahyu Firdiansah. Crafted with Passion &amp; Code.</p>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="modal" id="projectModal">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeModal">&times;</button>
+      <span class="section-tag">DETAIL MOMENT</span>
+      <h3 id="modalTitle">Judul Proyek</h3>
+      <p id="modalDesc">Deskripsi proyek.</p>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX GALERI -->
+  <div class="lightbox" id="galleryLightbox">
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="closeLightbox">&times;</button>
+      <img id="lightboxImg" src="" alt="Preview Foto" />
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

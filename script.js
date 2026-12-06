@@ -1,0 +1,329 @@
+// 1. Mobile Navigation Toggle
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  document.querySelectorAll('.nav-links a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+    });
+  });
+}
+
+// 2. Sticky Navbar Shadow & Active Link on Scroll
+const navbar = document.getElementById('navbar');
+const sections = document.querySelectorAll('section');
+const navItems = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  if (navbar) {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  }
+
+  let current = '';
+  sections.forEach((sec) => {
+    const top = sec.offsetTop - 130;
+    if (window.scrollY >= top) {
+      current = sec.getAttribute('id');
+    }
+  });
+
+  navItems.forEach((a) => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === `#${current}`) {
+      a.classList.add('active');
+    }
+  });
+});
+
+// 3. Animate Skill Bars on Scroll
+const skillFills = document.querySelectorAll('.progress-fill');
+const skillsSection = document.getElementById('skills');
+
+function animateSkills() {
+  if (!skillsSection) return;
+  const rect = skillsSection.getBoundingClientRect();
+  if (rect.top < window.innerHeight - 80) {
+    skillFills.forEach((bar) => {
+      bar.style.width = bar.getAttribute('data-width');
+    });
+  }
+}
+
+window.addEventListener('scroll', animateSkills);
+window.addEventListener('load', animateSkills);
+
+// 4. Project Detail Modal
+const modal = document.getElementById('projectModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalDesc = document.getElementById('modalDesc');
+const closeModal = document.getElementById('closeModal');
+
+function openProjectModal(title, desc) {
+  if (!modal) return;
+  modalTitle.textContent = title;
+  modalDesc.textContent = desc;
+  modal.classList.add('show');
+}
+
+if (closeModal && modal) {
+  closeModal.addEventListener('click', () => modal.classList.remove('show'));
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('show');
+  });
+}
+
+// 5. Memories Horizontal Slider Controls
+const memoriesSlider = document.getElementById('memoriesSlider');
+const slideLeftBtn = document.getElementById('slideLeftBtn');
+const slideRightBtn = document.getElementById('slideRightBtn');
+
+if (memoriesSlider && slideLeftBtn && slideRightBtn) {
+  slideLeftBtn.addEventListener('click', () => {
+    memoriesSlider.scrollBy({ left: -320, behavior: 'smooth' });
+  });
+
+  slideRightBtn.addEventListener('click', () => {
+    memoriesSlider.scrollBy({ left: 320, behavior: 'smooth' });
+  });
+}
+
+// 6. Memories Lightbox Preview
+const galleryLightbox = document.getElementById('galleryLightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const closeLightbox = document.getElementById('closeLightbox');
+
+function openLightbox(imgSrc) {
+  if (!galleryLightbox || !lightboxImg) return;
+  lightboxImg.src = imgSrc;
+  galleryLightbox.classList.add('show');
+}
+
+if (closeLightbox && galleryLightbox) {
+  closeLightbox.addEventListener('click', () => galleryLightbox.classList.remove('show'));
+  galleryLightbox.addEventListener('click', (e) => {
+    if (e.target === galleryLightbox) galleryLightbox.classList.remove('show');
+  });
+}
+
+// 7. Interactive Aesthetic Quotes Rotator
+const quotesData = [
+  {
+    text: '"Kode yang baik bukan hanya yang berjalan tanpa error, tetapi yang mampu menyelesaikan masalah nyata manusia dengan sederhana."',
+    author: '— Wahyu Firdiansah'
+  },
+  {
+    text: '"Desain terbaik adalah desain yang terasa alami sejak sentuhan pertama—tanpa perlu buku panduan untuk memahaminya."',
+    author: '— UI/UX Philosophy'
+  },
+  {
+    text: '"Setiap baris kode adalah langkah kecil membangun solusi besar dari Madura untuk masa depan digital."',
+    author: '— Informatics Journey'
+  }
+];
+
+let quoteIndex = 0;
+const quoteTextEl = document.getElementById('quoteText');
+const quoteAuthorEl = document.getElementById('quoteAuthor');
+const nextQuoteBtn = document.getElementById('nextQuoteBtn');
+
+if (nextQuoteBtn && quoteTextEl && quoteAuthorEl) {
+  nextQuoteBtn.addEventListener('click', () => {
+    quoteTextEl.classList.add('fade');
+    setTimeout(() => {
+      quoteIndex = (quoteIndex + 1) % quotesData.length;
+      quoteTextEl.textContent = quotesData[quoteIndex].text;
+      quoteAuthorEl.textContent = quotesData[quoteIndex].author;
+      quoteTextEl.classList.remove('fade');
+    }, 250);
+  });
+}
+
+// 8. Arc Wheel Album Carousel + Scroll/Swipe + Mini Player saat Scroll Halaman
+const playlist = [
+  {
+    title: "Dunia yang Nanti",
+    artist: "Raim Laode",
+    src: "assets/dunia-yang-nanti.mp3",
+    cover: "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=500&q=80"
+  },
+  {
+    title: "Berapa Kali Kita Akan Saling Memaafkan",
+    artist: "Favorite Track",
+    src: "assets/saling-memaafkan.mp3",
+    cover: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=500&q=80"
+  },
+  {
+    title: "Terbuang Dalam Waktu",
+    artist: "Barasuara",
+    src: "assets/terbuang-dalam-waktu.mp3",
+    cover: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=500&q=80"
+  },
+  {
+    title: "Locked Away",
+    artist: "R. City ft. Adam Levine",
+    src: "assets/locked-away.mp3",
+    cover: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=500&q=80"
+  },
+  {
+    title: "Kasih Putih",
+    artist: "Glenn Fredly",
+    src: "assets/kasih-putih.mp3",
+    cover: "https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=500&q=80"
+  },
+  {
+    title: "Shape of My Heart",
+    artist: "Sting",
+    src: "assets/shape-of-my-heart.mp3",
+    cover: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=500&q=80"
+  }
+];
+
+let currentTrack = 0;
+let isPlaying = false;
+let wheelLock = false;
+
+const bgAudio = document.getElementById('bgAudio');
+const arcWheelStage = document.getElementById('arcWheelStage');
+const arcCenterCard = document.getElementById('arcCenterCard');
+const arcMainPlayBtn = document.getElementById('arcMainPlayBtn');
+const arcImgLeft = document.getElementById('arcImgLeft');
+const arcImgCenter = document.getElementById('arcImgCenter');
+const arcImgRight = document.getElementById('arcImgRight');
+const arcTrackTitle = document.getElementById('arcTrackTitle');
+const arcTrackArtist = document.getElementById('arcTrackArtist');
+
+const miniPlayer = document.getElementById('miniScrollPlayer');
+const miniCover = document.getElementById('miniCover');
+const miniTitle = document.getElementById('miniTitle');
+const miniPlayBtn = document.getElementById('miniPlayBtn');
+
+function renderWheelUI() {
+  const total = playlist.length;
+  const leftIdx = (currentTrack - 1 + total) % total;
+  const rightIdx = (currentTrack + 1) % total;
+
+  if (arcImgLeft) arcImgLeft.src = playlist[leftIdx].cover;
+  if (arcImgCenter) arcImgCenter.src = playlist[currentTrack].cover;
+  if (arcImgRight) arcImgRight.src = playlist[rightIdx].cover;
+
+  if (arcTrackTitle) arcTrackTitle.textContent = playlist[currentTrack].title;
+  if (arcTrackArtist) {
+    arcTrackArtist.textContent = `${playlist[currentTrack].artist} • ${currentTrack + 1} / ${total}`;
+  }
+
+  if (arcCenterCard) arcCenterCard.classList.toggle('is-playing', isPlaying);
+  if (arcMainPlayBtn) {
+    arcMainPlayBtn.innerHTML = isPlaying
+      ? '<i class="fa-solid fa-pause"></i>'
+      : '<i class="fa-solid fa-play"></i>';
+  }
+
+  if (miniPlayer && (isPlaying || (bgAudio && bgAudio.currentTime > 0))) {
+    miniPlayer.classList.add('visible');
+    if (miniCover) miniCover.src = playlist[currentTrack].cover;
+    if (miniTitle) miniTitle.textContent = playlist[currentTrack].title;
+    if (miniPlayBtn) {
+      miniPlayBtn.innerHTML = isPlaying
+        ? '<i class="fa-solid fa-pause"></i>'
+        : '<i class="fa-solid fa-play"></i>';
+    }
+  }
+}
+
+function playCurrentWheelTrack() {
+  if (!bgAudio) return;
+  const targetSrc = playlist[currentTrack].src;
+  if (!bgAudio.getAttribute('src') || bgAudio.getAttribute('src') !== targetSrc) {
+    bgAudio.src = targetSrc;
+    bgAudio.load();
+  }
+  const playPromise = bgAudio.play();
+  if (playPromise !== undefined) {
+    playPromise.then(() => {
+      isPlaying = true;
+      renderWheelUI();
+    }).catch((err) => {
+      console.error('Gagal memutar audio:', err);
+      isPlaying = false;
+      renderWheelUI();
+    });
+  }
+}
+
+function toggleCurrentAlbum() {
+  if (!bgAudio) return;
+  if (isPlaying) {
+    bgAudio.pause();
+    isPlaying = false;
+    renderWheelUI();
+  } else {
+    playCurrentWheelTrack();
+  }
+}
+
+function rotateWheel(step) {
+  currentTrack = (currentTrack + step + playlist.length) % playlist.length;
+  if (bgAudio) {
+    bgAudio.src = playlist[currentTrack].src;
+    bgAudio.load();
+  }
+  if (isPlaying) {
+    playCurrentWheelTrack();
+  } else {
+    renderWheelUI();
+  }
+}
+
+function nextAlbumTrack() {
+  rotateWheel(1);
+  playCurrentWheelTrack();
+}
+
+function prevAlbumTrack() {
+  rotateWheel(-1);
+  playCurrentWheelTrack();
+}
+
+if (arcWheelStage) {
+  arcWheelStage.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    if (wheelLock) return;
+    wheelLock = true;
+    const direction = (e.deltaY + e.deltaX) > 0 ? 1 : -1;
+    rotateWheel(direction);
+    setTimeout(() => {
+      wheelLock = false;
+    }, 280);
+  }, { passive: false });
+
+  let touchStartX = 0;
+  arcWheelStage.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  arcWheelStage.addEventListener('touchend', (e) => {
+    const touchEndX = e.changedTouches[0].screenX;
+    const diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 35) {
+      rotateWheel(diff > 0 ? 1 : -1);
+    }
+  }, { passive: true });
+}
+
+if (bgAudio && arcMainPlayBtn) {
+  bgAudio.src = playlist[currentTrack].src;
+  bgAudio.load();
+  renderWheelUI();
+
+  arcMainPlayBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleCurrentAlbum();
+  });
+
+  bgAudio.addEventListener('ended', nextAlbumTrack);
+}
