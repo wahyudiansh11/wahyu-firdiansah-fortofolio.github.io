@@ -113,16 +113,20 @@ if (closeLightbox && galleryLightbox) {
 // 7. Interactive Aesthetic Quotes Rotator
 const quotesData = [
   {
-    text: '"Kode yang baik bukan hanya yang berjalan tanpa error, tetapi yang mampu menyelesaikan masalah nyata manusia dengan sederhana."',
+    text: '"BEBERAPA pertemuan diciptakan karena dua alasan: Yang pertama, untuk bertemu lalu abadi dengan rasa. Yang kedua, untuk bertemu lalu berpisah dengan luka."',
     author: '— Wahyu Firdiansah'
   },
   {
-    text: '"Desain terbaik adalah desain yang terasa alami sejak sentuhan pertama—tanpa perlu buku panduan untuk memahaminya."',
-    author: '— UI/UX Philosophy'
+    text: '"Dia hanyalah sosok selewat yang mengajarkanmu, bahwa bentuk paling indah dari jatuh cinta bukanlah memiliki, melainkan dikagumi."',
+    author: '— U 20.39'
   },
   {
-    text: '"Setiap baris kode adalah langkah kecil membangun solusi besar dari Madura untuk masa depan digital."',
-    author: '— Informatics Journey'
+    text: '"mekarlah dengan indah yah, meski nantinya layu dan berguguran, kamu tetaplah bunga"',
+    author: '— 3726mdpl'
+  },
+  {
+    text: '"Di perjalanan yang panjang ini jangan jadi milik siapapun dulu ya"',
+    author: '— 3726mdpl'
   }
 ];
 
@@ -149,37 +153,43 @@ const playlist = [
     title: "Dunia yang Nanti",
     artist: "Raim Laode",
     src: "assets/dunia-yang-nanti.mp3",
-    cover: "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=500&q=80"
+    cover: "assets/raim.png"
   },
   {
     title: "Berapa Kali Kita Akan Saling Memaafkan",
     artist: "Favorite Track",
     src: "assets/saling-memaafkan.mp3",
-    cover: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=500&q=80"
+    cover: "assets/pamungkas.png"
   },
   {
     title: "Terbuang Dalam Waktu",
     artist: "Barasuara",
     src: "assets/terbuang-dalam-waktu.mp3",
-    cover: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=500&q=80"
+    cover: "assets/basuara.png"
   },
   {
     title: "Locked Away",
     artist: "R. City ft. Adam Levine",
     src: "assets/locked-away.mp3",
-    cover: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=500&q=80"
+    cover: "assets/adam.png"
   },
   {
     title: "Kasih Putih",
     artist: "Glenn Fredly",
     src: "assets/kasih-putih.mp3",
-    cover: "https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=500&q=80"
+    cover: "assets/glend.png"
   },
   {
     title: "Shape of My Heart",
     artist: "Sting",
     src: "assets/shape-of-my-heart.mp3",
-    cover: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=500&q=80"
+    cover: "assets/backstreet.png"
+  },
+  {
+    title: "About You",
+    artist: "The 1975",
+    src: "assets/about-you.mp3",
+    cover: "assets/you.png"
   }
 ];
 
@@ -326,4 +336,41 @@ if (bgAudio && arcMainPlayBtn) {
   });
 
   bgAudio.addEventListener('ended', nextAlbumTrack);
+}
+// 9. Special Track: "About You" Player
+const aboutYouAudio = document.getElementById('aboutYouAudio');
+const playAboutYouBtn = document.getElementById('playAboutYouBtn');
+const aboutYouVinyl = document.getElementById('aboutYouVinyl');
+const aboutYouStatus = document.getElementById('aboutYouStatus');
+
+if (aboutYouAudio && playAboutYouBtn) {
+  playAboutYouBtn.addEventListener('click', () => {
+    if (aboutYouAudio.paused) {
+      // Hentikan audio Arc Wheel utama jika sedang berputar agar tidak bertumpuk
+      if (typeof bgAudio !== 'undefined' && bgAudio && !bgAudio.paused) {
+        bgAudio.pause();
+        if (typeof isPlaying !== 'undefined') isPlaying = false;
+        if (typeof renderWheelUI === 'function') renderWheelUI();
+      }
+
+      aboutYouAudio.play().then(() => {
+        playAboutYouBtn.innerHTML = '<i class="fa-solid fa-pause"></i> Jeda "About You"';
+        if (aboutYouVinyl) aboutYouVinyl.classList.add('spinning');
+        if (aboutYouStatus) aboutYouStatus.textContent = 'Sedang memutar • The 1975 - About You';
+      }).catch(() => {
+        if (aboutYouStatus) aboutYouStatus.textContent = 'File assets/about-you.mp3 belum ditemukan';
+      });
+    } else {
+      aboutYouAudio.pause();
+      playAboutYouBtn.innerHTML = '<i class="fa-solid fa-play"></i> Putar "About You"';
+      if (aboutYouVinyl) aboutYouVinyl.classList.remove('spinning');
+      if (aboutYouStatus) aboutYouStatus.textContent = 'Dijeda';
+    }
+  });
+
+  aboutYouAudio.addEventListener('ended', () => {
+    playAboutYouBtn.innerHTML = '<i class="fa-solid fa-play"></i> Putar "About You"';
+    if (aboutYouVinyl) aboutYouVinyl.classList.remove('spinning');
+    if (aboutYouStatus) aboutYouStatus.textContent = 'Selesai diputar';
+  });
 }
