@@ -373,4 +373,75 @@ if (aboutYouAudio && playAboutYouBtn) {
     if (aboutYouVinyl) aboutYouVinyl.classList.remove('spinning');
     if (aboutYouStatus) aboutYouStatus.textContent = 'Selesai diputar';
   });
+  // 10. Bootstrap 5 Placeholder (Skeleton Loading) untuk Gambar & Cover Album
+document.addEventListener('DOMContentLoaded', () => {
+  const targetImages = document.querySelectorAll(
+    '.arc-card img, .vinyl-disc img, .gallery-grid img, .gallery-item img, .project-card img'
+  );
+
+  targetImages.forEach((img) => {
+    const parent = img.parentElement;
+    if (!parent || parent.classList.contains('img-skeleton-wrap')) return;
+
+    parent.classList.add('img-skeleton-wrap');
+
+    // Buat lapisan Bootstrap Placeholder Glow
+    const skeleton = document.createElement('div');
+    skeleton.className = 'img-skeleton-overlay placeholder-glow';
+    skeleton.innerHTML = '<span class="placeholder col-12 h-100"></span>';
+    parent.appendChild(skeleton);
+
+    const markLoaded = () => {
+      parent.classList.add('loaded');
+    };
+
+    if (img.complete && img.naturalHeight !== 0) {
+      // Beri jeda singkat agar efek berkilau tetap terlihat mulus
+      setTimeout(markLoaded, 350);
+    } else {
+      img.addEventListener('load', markLoaded, { once: true });
+      img.addEventListener('error', markLoaded, { once: true });
+    }
+  });
+});
+// 11. Bootstrap 5 Toast Notifikasi saat Lagu Diputar
+document.addEventListener('DOMContentLoaded', () => {
+  const toastEl = document.getElementById('musicToast');
+  const toastText = document.getElementById('musicToastText');
+  if (!toastEl || typeof bootstrap === 'undefined') return;
+
+  const musicToast = new bootstrap.Toast(toastEl);
+
+  const showMusicToast = (title) => {
+    if (toastText) toastText.textContent = title;
+    musicToast.show();
+  };
+
+  // Muncul saat tombol play "About You" diklik
+  const aboutYouBtn = document.getElementById('playAboutYouBtn');
+  const aboutYouAudio = document.getElementById('aboutYouAudio');
+  if (aboutYouBtn && aboutYouAudio) {
+    aboutYouBtn.addEventListener('click', () => {
+      setTimeout(() => {
+        if (!aboutYouAudio.paused) {
+          showMusicToast('About You — The 1975');
+        }
+      }, 100);
+    });
+  }
+
+  // Muncul saat tombol play utama Arc Wheel atau Mini Player diklik
+  const mainPlayBtns = document.querySelectorAll('#arcPlayBtn, #miniPlayBtn, #arcNextBtn, #arcPrevBtn');
+  mainPlayBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setTimeout(() => {
+        const currentTitle = document.getElementById('arcTrackTitle')?.textContent;
+        const currentArtist = document.getElementById('arcTrackArtist')?.textContent?.split('•')[0]?.trim();
+        if (currentTitle) {
+          showMusicToast(`${currentTitle}${currentArtist ? ' — ' + currentArtist : ''}`);
+        }
+      }, 150);
+    });
+  });
+});
 }
